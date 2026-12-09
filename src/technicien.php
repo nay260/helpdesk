@@ -1,0 +1,28 @@
+<?php
+
+require_once "utilisateurs.php";
+
+class Technicien extends Utilisateur
+{
+    private string $specialite;
+
+    public function __construct(
+        int $id,
+        string $nom,
+        string $email,
+        string $specialite
+    ) {
+        parent::__construct($id, $nom, $email);
+        $this->specialite = $specialite;
+    }
+
+    public function getSpecialite(): string
+    {
+        return $this->specialite;
+    }
+
+    public function getRole(): string
+    {
+        return "Technicien";
+    }
+}
