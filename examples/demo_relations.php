@@ -1,8 +1,18 @@
 <?php
 
-require_once __DIR__ . "/../src/utilisateurs.php";
-require_once __DIR__ . "/../src/Comment.php";
-require_once __DIR__ . "/../src/Ticket.php";
+require_once __DIR__ . "/../src/Contracts/NotifiableInterface.php";
+
+require_once __DIR__ . "/../src/Entities/utilisateurs.php";
+require_once __DIR__ . "/../src/Entities/clients.php";
+require_once __DIR__ . "/../src/Entities/technicien.php";
+require_once __DIR__ . "/../src/Entities/Comment.php";
+require_once __DIR__ . "/../src/Entities/Ticket.php";
+use App\Contracts\NotifiableInterface;
+use App\Entities\Client;
+use App\Entities\Comment;
+use App\Entities\Ticket;
+use App\Entities\Utilisateur;
+use App\Entities\Technicien;
 
 
 $utilisateur = new Utilisateur(
@@ -12,10 +22,11 @@ $utilisateur = new Utilisateur(
 );
 
 
-$technicien = new Utilisateur(
+$technicien = new Technicien(
     2,
     "Martin",
-    "martin@mail.com"
+    "martin@mail.com",
+    "Maintenance"
 );
 
 
