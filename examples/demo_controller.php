@@ -43,7 +43,7 @@ echo "Nouveau statut : " . $ticket->getStatus() . "<br>";
 
 // Tester un ticket inexistant
 try {
-    $controller->show(99);
+    $controller->show(8);
 } catch (RuntimeException $e) {
     echo "Erreur : " . $e->getMessage() . "<br>";
 }

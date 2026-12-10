@@ -2,7 +2,8 @@
 namespace App\Entities;
 use App\Contracts\NotifiableInterface;
 require_once __DIR__ . "/../Contracts/NotifiableInterface.php";
-
+require_once __DIR__ . "/Utilisateur.php";
+require_once __DIR__ . "/Comment.php";
 
 class Ticket implements NotifiableInterface
 {

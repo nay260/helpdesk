@@ -1,7 +1,7 @@
 <?php
 namespace App\Entities;
 
-require_once "utilisateurs.php";
+require_once "Utilisateur.php";
 
 
 
