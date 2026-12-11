@@ -15,7 +15,7 @@ class TicketService
     ) {
     }
 
-    // Créer un ticket
+    
     public function createTicket(
         string $title,
         string $description,
@@ -44,7 +44,7 @@ class TicketService
         return $this->repository->save($ticket);
     }
 
-    // Consulter un ticket
+    
     public function getTicket(int $id): Ticket
     {
         $ticket = $this->repository->findById($id);
@@ -56,13 +56,13 @@ class TicketService
         return $ticket;
     }
 
-    // Consulter tous les tickets
+    
     public function getAllTickets(): array
     {
         return $this->repository->findAll();
     }
 
-    // Fermer un ticket
+    
     public function closeTicket(int $id): Ticket
     {
         $ticket = $this->getTicket($id);
@@ -76,7 +76,7 @@ class TicketService
         return $this->repository->save($ticket);
     }
 
-    // Supprimer un ticket
+    
     public function deleteTicket(int $id): bool
     {
         $this->getTicket($id);
