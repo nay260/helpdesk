@@ -54,9 +54,9 @@ class Ticket implements NotifiableInterface
     }
 
     public function close(): void
-    {
-        $this->status = "ferme";
-    }
+{
+    $this->status = "closed";
+}
 
     public function getId(): int
     {
@@ -67,7 +67,7 @@ class Ticket implements NotifiableInterface
     {
         return $this->title;
     }
-    
+
     public function getDescription(): string
     {
     return $this->description;
@@ -90,21 +90,21 @@ class Ticket implements NotifiableInterface
         return $this->status;
     }
 
-    public function changePriority(string $priority): void
-    {
-        $allowedPriorities = [
-            "basse", 
-            "normale", 
-            "haute", 
-            "critique"
-            ];
+   public function changePriority(string $priority): void
+{
+    $allowedPriorities = [
+        "low",
+        "normal",
+        "high",
+        "urgent"
+    ];
 
-        if (!in_array($priority, $allowedPriorities, true)) {
-            throw new InvalidArgumentException("Priorité invalide.");
-        }
-
-        $this->priority = $priority;
+    if (!in_array($priority, $allowedPriorities, true)) {
+        throw new InvalidArgumentException("Priorité invalide.");
     }
+
+    $this->priority = $priority;
+}
 
     public function getCreator(): Utilisateur
     {

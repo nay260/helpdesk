@@ -1,90 +1,134 @@
+
 <?php
 
 require_once __DIR__ . "/../autoload.php";
 
-echo "Autoloader chargé correctement !";
-
-
-require_once __DIR__ . "/../autoload.php";
-
-use App\Entities\Utilisateur;
-use App\Repositories\InMemoryTicketRepository;
+use App\Repositories\TicketRepository;
 use App\Services\TicketService;
 use App\Controllers\TicketController;
 
-// Création du demandeur
-$user = new Utilisateur(
-    1,
-    "Dupont",
-    "jean.dupont@email.com"
-);
-
-// Création du repository
-$repository = new InMemoryTicketRepository();
-
-// Création du service
+$repository = new TicketRepository();
 $service = new TicketService($repository);
-
-// Création du contrôleur
 $controller = new TicketController($service);
-// Création des deux tickets
-$ticket1 = $controller->create(
-    "Écran noir au démarrage",
-    "Mon ordinateur affiche un écran noir.",
-    $user
-);
-
-$ticket2 = $controller->create(
-    "Problème de messagerie",
-    "Je n'arrive plus à envoyer des emails.",
-    $user
-);
-
-echo "Deux tickets ont été créés !<br>";
-
-// Afficher tous les tickets
-echo "<h2>Liste des tickets</h2>";
-
-$tickets = $controller->index();
-
-foreach ($tickets as $ticket) {
-    $ticket->display();
-    echo "<br><br>";
-}
-
-// Afficher le premier ticket
-echo "<h2>Détails du premier ticket</h2>";
-
-$ticket = $controller->show(1);
-$ticket->display();
-
-echo "<br><br>";
-// Fermer le premier ticket
-echo "<h2>Fermeture du premier ticket</h2>";
-
-$controller->close(1);
-
-echo "Le ticket numéro 1 a été fermé !<br>";
-// Réafficher la liste des tickets
-echo "<h2>Liste après fermeture</h2>";
-
-$tickets = $controller->index();
-
-foreach ($tickets as $ticket) {
-    $ticket->display();
-    echo "<br><br>";
-}
-// Vérifier le statut du premier ticket
-echo "<h2>Vérification du statut</h2>";
-
-$ticket = $controller->show(1);
-
-echo "Statut du ticket 1 : " . $ticket->getStatus() . "<br>";
-// Essayer de fermer une deuxième fois
-echo "<h2>Deuxième tentative de fermeture</h2>";
 
 try {
-    $controller->close(1);
-} catch (RuntimeException $e) {
-    echo "Erreur : " . $e->getMessage();
+    $tickets = $controller->index();
+} catch (Exception $e) {
+    $tickets = [];
+    $error = "Impossible de charger les tickets.";
 }
+
+?>
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Helpdesk - Accueil</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="index.php">Helpdesk</a>
+        <span class="navbar-text">Gestion des tickets</span>
+    </div>
+</nav>
+
+<main class="container py-5">
+
+    <h1 class="mb-2">Bienvenue sur Helpdesk</h1>
+    <p class="text-muted mb-4">Consultez les demandes d'assistance informatique.</p>
+
+    <h2 class="h4 mb-3">Liste des tickets</h2>
+
+    <?php if (isset($error)): ?>
+
+        <div class="alert alert-danger">
+            <?= htmlspecialchars($error, ENT_QUOTES, "UTF-8") ?>
+        </div>
+
+    <?php elseif (empty($tickets)): ?>
+
+        <div class="alert alert-info">
+            Aucun ticket pour le moment.
+        </div>
+
+    <?php else: ?>
+
+        <div class="row g-3">
+
+            <?php foreach ($tickets as $ticket): ?>
+
+                <?php
+                $priorityColors = [
+                    "low" => "success",
+                    "normal" => "primary",
+                    "high" => "warning",
+                    "urgent" => "danger"
+                ];
+
+                $statusColors = [
+                    "open" => "primary",
+                    "in_progress" => "warning",
+                    "waiting" => "info",
+                    "closed" => "secondary"
+                ];
+
+                $priorityColor = $priorityColors[$ticket["priority"]] ?? "secondary";
+                $statusColor = $statusColors[$ticket["status"]] ?? "secondary";
+                ?>
+
+                <div class="col-12 col-md-6 col-lg-4">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body">
+
+                            <h3 class="card-title h5">
+                                <?= htmlspecialchars($ticket["title"], ENT_QUOTES, "UTF-8") ?>
+                            </h3>
+
+                            <p class="card-text">
+                                <?= htmlspecialchars($ticket["description"], ENT_QUOTES, "UTF-8") ?>
+                            </p>
+
+                            <p>
+                                Priorité :
+                                <span class="badge bg-<?= $priorityColor ?>">
+                                    <?= htmlspecialchars($ticket["priority"], ENT_QUOTES, "UTF-8") ?>
+                                </span>
+                            </p>
+
+                            <p>
+                                Statut :
+                                <span class="badge bg-<?= $statusColor ?>">
+                                    <?= htmlspecialchars($ticket["status"], ENT_QUOTES, "UTF-8") ?>
+                                </span>
+                            </p>
+
+                            <p class="text-muted mb-0">
+                                Utilisateur : <?= (int) $ticket["user_id"] ?>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <?php endforeach; ?>
+
+        </div>
+
+    <?php endif; ?>
+
+</main>
+
+</body>
+</html>

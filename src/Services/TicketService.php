@@ -31,7 +31,7 @@ class TicketService
             0,
             $title,
             $description,
-            "medium",
+            "normal",
             "open",
             $creator
         );
