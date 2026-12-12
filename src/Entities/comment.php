@@ -1,5 +1,9 @@
 <?php
-require_once __DIR__ . "/NotifiableInterface.php";
+namespace App\Entities;
+use App\Contracts\NotifiableInterface;
+require_once __DIR__ . "/../Contracts/NotifiableInterface.php";
+
+
 
 class comment implements NotifiableInterface
 {

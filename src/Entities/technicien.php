@@ -1,6 +1,9 @@
 <?php
+namespace App\Entities;
+use App\Contracts\NotifiableInterface;
+require_once __DIR__ . "/Utilisateur.php";
 
-require_once "utilisateurs.php";
+
 
 class Technicien extends Utilisateur
 {

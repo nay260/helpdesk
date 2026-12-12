@@ -1,10 +1,16 @@
 <?php
 
-require_once __DIR__ . "/../src/NotifiableInterface.php";
-require_once __DIR__ . "/../src/Client.php";
-require_once __DIR__ . "/../src/Technicien.php";
-require_once __DIR__ . "/../src/Comment.php";
-require_once __DIR__ . "/../src/Ticket.php";
+require_once __DIR__ . "/../src/Contracts/NotifiableInterface.php";
+
+require_once __DIR__ . "/../src/Entities/utilisateurs.php";
+require_once __DIR__ . "/../src/Entities/clients.php";
+require_once __DIR__ . "/../src/Entities/technicien.php";
+require_once __DIR__ . "/../src/Entities/Comment.php";
+require_once __DIR__ . "/../src/Entities/Ticket.php";
+use App\Contracts\NotifiableInterface;
+use App\Entities\Client;
+use App\Entities\Comment;
+use App\Entities\Ticket;
 
 function displayNotification(NotifiableInterface $item): void
 {
