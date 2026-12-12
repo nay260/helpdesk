@@ -8,44 +8,38 @@ use App\Entities\Utilisateur;
 
 class TicketService
 {
-    private int $nextId = 1;
-
     public function __construct(
         private TicketRepositoryInterface $repository
     ) {
     }
 
-    
     public function createTicket(
         string $title,
         string $description,
         Utilisateur $creator
-    ): Ticket {
+    ): int {
 
         if (trim($title) === "") {
             throw new \InvalidArgumentException("Le titre est obligatoire.");
         }
 
-        if (trim($description) === "") {
-            throw new \InvalidArgumentException("La description est obligatoire.");
+        if (strlen(trim($description)) < 10) {
+            throw new \InvalidArgumentException("La description doit contenir au moins 10 caractères.");
         }
 
         $ticket = new Ticket(
-            $this->nextId,
+            0,
             $title,
             $description,
-            "normale",
-            "ouvert",
+            "medium",
+            "open",
             $creator
         );
 
-        $this->nextId++;
-
-        return $this->repository->save($ticket);
+        return $this->repository->create($ticket);
     }
 
-    
-    public function getTicket(int $id): Ticket
+    public function getTicket(int $id): array
     {
         $ticket = $this->repository->findById($id);
 
@@ -56,27 +50,37 @@ class TicketService
         return $ticket;
     }
 
-    
     public function getAllTickets(): array
     {
         return $this->repository->findAll();
     }
 
-    
-    public function closeTicket(int $id): Ticket
+    public function closeTicket(int $id): bool
     {
         $ticket = $this->getTicket($id);
 
-        if ($ticket->getStatus() === "ferme") {
+        if ($ticket["status"] === "closed") {
             throw new \RuntimeException("Ce ticket est déjà fermé.");
         }
 
-        $ticket->close();
+        $creator = new Utilisateur(
+            (int) $ticket["user_id"],
+            "",
+            ""
+        );
 
-        return $this->repository->save($ticket);
+        $ticketObject = new Ticket(
+            (int) $ticket["id"],
+            $ticket["title"],
+            $ticket["description"],
+            $ticket["priority"],
+            "closed",
+            $creator
+        );
+
+        return $this->repository->update($ticketObject);
     }
 
-    
     public function deleteTicket(int $id): bool
     {
         $this->getTicket($id);
